@@ -179,11 +179,11 @@ Two checks are shown; the database and background daemons report none.
 - **Web Interface** — `GET /health-check/up` on port 8000, with a 60-second grace period. A failure
   after start-up means Octane is not answering; the service log shows why (most often the database
   or a migration).
-- **PDF Export** — `GET /health` on Gotenberg. A failure means PDF export returns an error; time
-  tracking and other exports keep working.
+- **PDF Export** — `GET /health` on Gotenberg. A failure means PDF exports fail; time tracking and
+  other exports keep working.
 
-A stuck queue shows as exports and emails that never arrive; the service log shows the worker's
-errors.
+A stuck queue shows as imports and exports that never finish and emails that never arrive; the
+service log shows the worker's errors.
 
 ## Backups and Restore
 
