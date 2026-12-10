@@ -191,7 +191,10 @@ if ($id = getenv('ADMIN_USER_ID')) {
 }
 $user->forceFill(['password' => \\Illuminate\\Support\\Facades\\Hash::make(getenv('ADMIN_PASSWORD'))]);
 if ($user->email_verified_at === null) $user->forceFill(['email_verified_at' => now()]);
-$user->save();
+\\Illuminate\\Support\\Facades\\DB::transaction(function () use ($user) {
+  $user->save();
+  app(\\App\\Service\\AppSessionService::class)->endBrowserSessions($user);
+});
 echo PHP_EOL, json_encode(['id' => $user->getKey(), 'email' => $user->email]), PHP_EOL;
 `
 

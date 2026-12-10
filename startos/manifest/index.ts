@@ -13,7 +13,7 @@ export const manifest = setupManifest({
   volumes: ['startos', 'db', 'storage'],
   images: {
     solidtime: {
-      source: { dockerTag: 'solidtime/solidtime:0.23.0' },
+      source: { dockerTag: 'solidtime/solidtime:0.24.0' },
       arch: ['x86_64', 'aarch64'],
     },
     postgres: {
