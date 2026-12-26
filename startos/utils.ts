@@ -22,14 +22,14 @@ export const getRandomPassword = () =>
   utils.getDefaultString({ charset: 'a-z,A-Z,0-9', len: 32 })
 
 export const dbMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'db',
+  volume: sdk.volumes.db,
   subpath: null,
   mountpoint: postgresPath,
   readonly: false,
 })
 
 export const storageMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'storage',
+  volume: sdk.volumes.storage,
   subpath: null,
   mountpoint: storagePath,
   readonly: false,
